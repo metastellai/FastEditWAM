@@ -1,0 +1,36 @@
+# @package _global_
+
+defaults:
+  - override /data: libero_2cam
+  - override /model: zimage_fastwam_action1024
+  - _self_
+
+data:
+  train:
+    video_sample_mode: chunk_end_pair
+    text_embedding_cache_dir: null
+    z_text_embedding_cache_dir: ./data/text_embeds_cache/libero_zimage
+    z_context_len: 256
+
+# dataloading
+batch_size: 8
+num_workers: 12
+
+# scheduler
+lr_scheduler_type: "cosine"
+learning_rate: 1e-4
+num_epochs: 25
+max_steps: null
+log_every: 10
+save_every: 5000
+eval_every: 2000
+
+# training
+gradient_accumulation_steps: 2
+weight_decay: 1e-2
+resume: null
+
+# logging
+tensorboard:
+  enabled: true
+  log_dir: null
